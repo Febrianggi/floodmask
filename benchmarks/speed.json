@@ -1,0 +1,21 @@
+{
+  "image": "8192 x 8192 pixels, float32",
+  "cores": 2,
+  "machine": "x86_64",
+  "python": "3.13.18",
+  "numba_first_call_seconds": 1.2,
+  "results": {
+    "SciPy": {
+      "seconds": 9.585,
+      "largest_difference": 0.0
+    },
+    "Numba": {
+      "seconds": 0.24,
+      "largest_difference": 3.166496753692627e-08
+    },
+    "floodmask (Rust)": {
+      "seconds": 0.232,
+      "largest_difference": 1.862645149230957e-09
+    }
+  }
+}

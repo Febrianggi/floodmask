@@ -1,0 +1,55 @@
+{
+  "params": {
+    "lr": 0.0003837819501687493,
+    "wd": 0.0008473971512023034,
+    "encoder": "resnet18",
+    "dice": 0.23580249627699523,
+    "dice_per_chip": true,
+    "batch": 8,
+    "filter": 0,
+    "shift_db": 2.721667685076416,
+    "ema": false
+  },
+  "cut": 0.35,
+  "epochs": 40,
+  "patience": 10,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "score": 0.39531794325658876,
+  "logistic": {
+    "score": 0.32541391441744205,
+    "cut": 0.3,
+    "filter": 7
+  },
+  "diff": 0.06990402883914693,
+  "ci": [
+    0.05706740558603693,
+    0.08526132880913365
+  ],
+  "trials": 60,
+  "folds": [
+    [
+      "USA",
+      "Mekong",
+      "Spain",
+      "Nigeria"
+    ],
+    [
+      "India",
+      "Sri-Lanka",
+      "Pakistan"
+    ],
+    [
+      "Paraguay",
+      "Ghana",
+      "Somalia"
+    ]
+  ],
+  "torch": "2.14.1+cu130",
+  "smp": "0.6.0",
+  "gpu": "NVIDIA L4",
+  "hours": 3.34
+}
