@@ -6,11 +6,77 @@ Status: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2027-01-01: Check the site before it is published](#2027-01-01-check-the-site-before-it-is-published)
+- [2027-01-01: Flood map for every district of Indonesia](#2027-01-01-flood-map-for-every-district-of-indonesia)
+- [`0466c36` (2027-01-01): Check the site before it is published](#0466c36-2027-01-01-check-the-site-before-it-is-published)
 - [`953d742` (2027-01-01): Dashboard fits small and sideways windows](#953d742-2027-01-01-dashboard-fits-small-and-sideways-windows)
 - [`6f7197e` (2027-01-01): Package, notebooks, results and dashboard](#6f7197e-2027-01-01-package-notebooks-results-and-dashboard)
 
-## 2027-01-01: Check the site before it is published
+## 2027-01-01: Flood map for every district of Indonesia
+
+The dashboard now covers the whole country. Choose a province, a regency or a district, and the browser maps the flood in the newest radar image with a new model. The flood map by Copernicus is shown next to it.
+
+### What changed
+
+- **Model (`training/06_before_and_after.ipynb`, `dashboard/model`):** a network that compares the newest image with up to three older ones. Trained on 33 floods from Kuro Siwo and 12 UNOSAT maps of tropical Asia. In a closed test on six places it scores 0.39 on average, Copernicus 0.23.
+- **Map page (`dashboard/assets/map.js`, `engine.js`, `worker.js`):** search, own location, dates in the past, flooded area per regency, and the result of both methods. All computing happens in the browser.
+- **Other pages (`dashboard/assets/app.js`):** Aceh, accuracy and how it works are rebuilt for the new model. The pages Cut-off, Batang Hari and Limits are gone. The limits are in the README.
+- **Daily numbers (`analysis/latest.py`, `.github/workflows/pages.yml`):** the flooded area per regency is renewed twice a day on GitHub.
+- **Package (`python/floodmask/_change.py`):** `ChangeModel` runs the same network in Python. Version 0.2.0.
+- **Results (`training/results/before_and_after`):** both closed tests, including the first attempt that lost to Copernicus in Indonesia.
+
+<details><summary>Changed files (86)</summary>
+
+- `M` `.github/workflows/pages.yml` — renews the flooded area per regency twice a day
+- `M` `.gitignore` — lets the published model file into the repository
+- `M` `CHANGELOG.md` — this entry and the hash of the previous one
+- `M` `Cargo.lock` — version 0.2.0
+- `M` `Cargo.toml` — version 0.2.0
+- `M` `README.md` — rewritten for the map of Indonesia
+- `M` `analysis/dashboard_data.py` — collects the new test results and the layers of the Aceh page
+- `A` `analysis/latest.py` — flooded area per regency, as Copernicus reports it
+- `M` `analysis/sumatra.py` — only the Aceh part is left
+- `M` `dashboard/assets/app.css` — layout of the map page
+- `M` `dashboard/assets/app.js` — tabs, Aceh, accuracy, how it works and package
+- `A` `dashboard/assets/engine.js` — finds and reads radar images and runs the network
+- `A` `dashboard/assets/geo.js` — map projections
+- `A` `dashboard/assets/map.js` — the map of Indonesia with search, dates and results
+- `A` `dashboard/assets/shared.js` — helpers and the map with a divider
+- `A` `dashboard/assets/vendor/geotiff-LICENSE` — its licence
+- `A` `dashboard/assets/vendor/geotiff.js` — library that reads radar files
+- `A` `dashboard/assets/worker.js` — keeps the heavy work away from the page
+- `M` `dashboard/data/aceh-layers.webp` — flood by the new model and by Copernicus
+- `D` `dashboard/data/batanghari-dry.webp` — no longer used
+- `D` `dashboard/data/batanghari-early.webp` — no longer used
+- `D` `dashboard/data/batanghari-layers.webp` — no longer used
+- `D` `dashboard/data/batanghari-newest.webp` — no longer used
+- `A` `dashboard/data/latest.json` — flooded area per regency
+- `M` `dashboard/data/model.json` — test results and model settings
+- `A` `dashboard/data/places/*.json` (40 files) — borders and names of 38 provinces, 514 regencies and 7,285 districts
+- `D` `dashboard/data/sumatra.json` — no longer used
+- `M` `dashboard/index.html` — five pages
+- `A` `dashboard/model/README.md` — licence and training data of the network
+- `A` `dashboard/model/floodmask-indonesia.onnx` — the trained network
+- `D` `docs/dashboard-aceh.webp` — no longer used
+- `D` `docs/dashboard-cutoff.webp` — no longer used
+- `A` `docs/map-indonesia.webp` — picture for the README
+- `A` `docs/map-place.webp` — picture for the README
+- `M` `pyproject.toml` — version 0.2.0
+- `M` `python/floodmask/__init__.py` — version and the new class
+- `A` `python/floodmask/_change.py` — runs the new network
+- `A` `tests/test_change.py` — tests of the new class
+- `A` `training/06_before_and_after.ipynb` — training, tuning and tests of version 2
+- `A` `training/results/before_and_after/aceh.json` — scores for Aceh
+- `A` `training/results/before_and_after/development_asia.csv` — 12 maps used for development
+- `A` `training/results/before_and_after/first_attempt_indonesia.csv` — closed test of the first attempt
+- `A` `training/results/before_and_after/first_attempt_other_countries.csv` — the same floods with the first attempt
+- `A` `training/results/before_and_after/settings.json` — chosen settings
+- `A` `training/results/before_and_after/test_asia.csv` — closed test, six places
+- `A` `training/results/before_and_after/test_other_countries.csv` — ten floods abroad
+- `A` `training/results/before_and_after/tuning.jsonl` — every tuning run
+
+</details>
+
+## `0466c36` (2027-01-01): Check the site before it is published
 
 GitHub now opens the site before publishing it. When something is broken, the publish step does not run and the live site stays as it was.
 

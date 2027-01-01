@@ -1,171 +1,4 @@
 {
- "seeds": 5,
- "trials": 60,
- "train_chips": 251,
- "train_floods": 10,
- "difference": {
-  "unseen": [
-   0.06990402883914693,
-   0.05706740558603693,
-   0.08526132880913365
-  ],
-  "test": [
-   0.06299727375288938,
-   0.02730608480435553,
-   0.09751367588367119
-  ],
-  "bolivia": [
-   0.03937397761065748,
-   0.002370746434356667,
-   0.07743071211574093
-  ]
- },
- "unseen": {
-  "per_flood": [
-   {
-    "event": "Ghana",
-    "chips": 38,
-    "logistic": 0.5017265018369844,
-    "unet": 0.597865348870958
-   },
-   {
-    "event": "India",
-    "chips": 54,
-    "logistic": 0.19086658057711609,
-    "unet": 0.26862495716927354
-   },
-   {
-    "event": "Mekong",
-    "chips": 24,
-    "logistic": 0.6071760620368635,
-    "unet": 0.6980279169448314
-   },
-   {
-    "event": "Nigeria",
-    "chips": 14,
-    "logistic": 0.31107656698218195,
-    "unet": 0.46160851858705926
-   },
-   {
-    "event": "Pakistan",
-    "chips": 22,
-    "logistic": 0.18233381348383146,
-    "unet": 0.26662547562070654
-   },
-   {
-    "event": "Paraguay",
-    "chips": 53,
-    "logistic": 0.32730478755488984,
-    "unet": 0.38037829866997946
-   },
-   {
-    "event": "Somalia",
-    "chips": 20,
-    "logistic": 0.07620192659058302,
-    "unet": 0.10221612582565023
-   },
-   {
-    "event": "Spain",
-    "chips": 24,
-    "logistic": 0.37453669573690423,
-    "unet": 0.4333531296725764
-   },
-   {
-    "event": "Sri-Lanka",
-    "chips": 33,
-    "logistic": 0.3249904334761264,
-    "unet": 0.3715230841770313
-   },
-   {
-    "event": "USA",
-    "chips": 55,
-    "logistic": 0.3412488752692744,
-    "unet": 0.4009355812123136
-   }
-  ],
-  "table": [
-   [
-    "U-Net",
-    0.3953179432565891,
-    0.5881547136189352,
-    0.7325907333015003,
-    0.748943458900916
-   ],
-   [
-    "Logistic regression",
-    0.32541391441744216,
-    0.5083358580932736,
-    0.7142561401524009,
-    0.6381028939744335
-   ]
-  ]
- },
- "test": {
-  "groups": [
-   {
-    "name": "Test, same floods",
-    "chips": 88,
-    "logistic": 0.3521062337537522,
-    "unet": 0.4151035075066416,
-    "low": 0.34657359189365367,
-    "high": 0.48341426451655656
-   },
-   {
-    "name": "Bolivia, new flood",
-    "chips": 15,
-    "logistic": 0.4236445325947821,
-    "unet": 0.46301851020543955,
-    "low": 0.29529557876868046,
-    "high": 0.6237821399305783
-   }
-  ],
-  "table": [
-   [
-    "U-Net",
-    0.4151035075066416,
-    0.6753492883030368,
-    0.7980411259922239,
-    0.8145663950174313
-   ],
-   [
-    "Logistic regression",
-    0.3521062337537522,
-    0.5909983186093758,
-    0.7840299269402521,
-    0.7059202197368756
-   ],
-   [
-    "Otsu, by the data authors",
-    0.3548823894686753,
-    0.5544621126912128,
-    0.6820176893972775,
-    0.7477685955670916
-   ]
-  ],
-  "bolivia": [
-   [
-    "U-Net",
-    0.46301851020543955,
-    0.6984904414301236,
-    0.8076469396243721,
-    0.8378759949634986
-   ],
-   [
-    "Logistic regression",
-    0.4236445325947821,
-    0.67543212660949,
-    0.8919764515211523,
-    0.7356035945926209
-   ],
-   [
-    "Otsu, by the data authors",
-    0.47369588513687666,
-    0.7176270543246636,
-    0.8034709356124285,
-    0.8704118822485456
-   ]
-  ]
- },
  "speed": {
   "image": "8192 x 8192 pixels, float32",
   "cores": 2,
@@ -185,6 +18,192 @@
     "seconds": 0.232,
     "largest_difference": 1.862645149230957e-09
    }
+  }
+ },
+ "live": {
+  "model": "model/floodmask-indonesia.onnx",
+  "bytes": 19228553,
+  "runtime": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/",
+  "cut": [
+   0.2,
+   0.2
+  ],
+  "limit": -13
+ },
+ "v2": {
+  "indonesia": {
+   "title": "Closer to the reference than Copernicus in five of six places",
+   "text": "Six floods the model had never seen, tested once after every setting was fixed. Both maps are compared with flood maps by UNOSAT and EOS-RS. What Copernicus marks is almost always right, but it finds only a quarter of the flood. floodmask finds half, with more false alarms. In South Sulawesi and Sri Lanka neither map is good.",
+   "rows": [
+    {
+     "name": "Banda Aceh",
+     "when": "8 May 2020",
+     "us": 0.485,
+     "other": 0.378
+    },
+    {
+     "name": "Makassar, Maros",
+     "when": "4 Jan 2023",
+     "us": 0.382,
+     "other": 0.154
+    },
+    {
+     "name": "South Sulawesi",
+     "when": "17 Nov 2022",
+     "us": 0.179,
+     "other": 0.123
+    },
+    {
+     "name": "Johor, Malaysia",
+     "when": "15 Dec 2019",
+     "us": 0.679,
+     "other": 0.29
+    },
+    {
+     "name": "Capiz, Philippines",
+     "when": "1 Nov 2022",
+     "us": 0.411,
+     "other": 0.429
+    },
+    {
+     "name": "Sri Lanka",
+     "when": "4 Jun 2024",
+     "us": 0.21,
+     "other": 0.028
+    }
+   ],
+   "table": {
+    "head": [
+     "Overlap",
+     "Correct",
+     "Found"
+    ],
+    "rows": [
+     [
+      "floodmask",
+      0.391,
+      0.614,
+      0.527
+     ],
+     [
+      "Copernicus",
+      0.234,
+      0.908,
+      0.238
+     ],
+     [
+      "Both together",
+      0.404,
+      0.617,
+      0.547
+     ]
+    ]
+   }
+  },
+  "abroad": {
+   "title": "Ten floods in ten countries",
+   "text": "None of these floods was used for training. They come from Kuro Siwo, a collection of flood maps drawn by experts. The simple rule marks what is dark now and was brighter before, without any training. floodmask finds more of the flood with about the same share of false alarms.",
+   "rows": [
+    {
+     "name": "Australia",
+     "us": 0.765,
+     "other": 0.618
+    },
+    {
+     "name": "Malawi",
+     "us": 0.758,
+     "other": 0.705
+    },
+    {
+     "name": "Greece",
+     "us": 0.752,
+     "other": 0.704
+    },
+    {
+     "name": "Romania",
+     "us": 0.712,
+     "other": 0.673
+    },
+    {
+     "name": "France",
+     "us": 0.679,
+     "other": 0.625
+    },
+    {
+     "name": "USA",
+     "us": 0.615,
+     "other": 0.644
+    },
+    {
+     "name": "Cameroon",
+     "us": 0.613,
+     "other": 0.362
+    },
+    {
+     "name": "Nepal",
+     "us": 0.589,
+     "other": 0.505
+    },
+    {
+     "name": "Honduras",
+     "us": 0.54,
+     "other": 0.438
+    },
+    {
+     "name": "Sri Lanka",
+     "us": 0.443,
+     "other": 0.404
+    }
+   ],
+   "table": {
+    "head": [
+     "Overlap",
+     "Correct",
+     "Found"
+    ],
+    "rows": [
+     [
+      "floodmask",
+      0.646,
+      0.853,
+      0.742
+     ],
+     [
+      "Simple rule",
+      0.568,
+      0.843,
+      0.656
+     ]
+    ]
+   }
+  },
+  "aceh": {
+   "bounds": [
+    97.1,
+    4.900012634817442,
+    97.60000228714092,
+    5.28
+   ],
+   "cut": [
+    0.2,
+    0.2
+   ],
+   "title": "The coast of Aceh after the flood of November 2025",
+   "text": "Drag the divider to compare. The photo from space was taken a day after the radar image. Blue is new water, light blue was water before. This map was made by a network that was trained without Aceh. Copernicus leaves out towns and steep land.",
+   "bars": [
+    [
+     "floodmask",
+     0.693
+    ],
+    [
+     "Copernicus",
+     0.498
+    ],
+    [
+     "Both together",
+     0.69
+    ]
+   ]
   }
  }
 }

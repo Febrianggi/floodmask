@@ -1,80 +1,99 @@
-# Flood Maps from Sentinel-1 Radar, Tested on Floods the Model Had Never Seen
+# Flood Maps of Indonesia from the Newest Radar Image, Checked against Copernicus
 
-[Open the dashboard](https://febrianggi.github.io/floodmask/)
+[Open the map](https://febrianggi.github.io/floodmask/)
 
-Clouds hide most floods from normal satellite photos. Radar sees through them, day and night, but smooth sand, wet fields and roads can look like water too. This project trains a model to tell them apart, tests it on floods that were kept out of training, and then uses it on the flood of November 2025 in Aceh, Indonesia.
+Clouds hide most floods from normal satellite photos. Radar sees through them, day and night. Choose any of the 38 provinces, 514 regencies and cities or 7,285 districts of Indonesia, and the map shows when the satellite last passed, where Copernicus reports flood, and where the model of this project finds it. The model runs in your own browser on the newest free image.
 
-![Dashboard with a photo of the Aceh coast on the left and the water found by the model on the right](docs/dashboard-aceh.webp)
+![The map of Indonesia with flooded area per regency](docs/map-indonesia.webp)
 
 ## Key findings
 
-Scores are IoU: the overlap between two maps divided by everything marked in either one. 1 is perfect, 0 is no overlap.
+Scores are IoU: the overlap between two maps divided by everything marked in either one. 1 is the same map, 0 is no overlap. All scores are for **new** flood water, without rivers and lakes that are always there.
 
-1. **Better than a simple model on all 10 floods.** Each flood was left out of training once. The U-Net scores 0.40 per image on average, logistic regression 0.33. The gain is +0.070 (95% interval +0.057 to +0.085).
-2. **The final test confirms it.** 88 images were opened once, after every setting was fixed: U-Net 0.415, logistic regression 0.352, the Otsu maps by the data authors 0.355. The score on the training images is 0.39 to 0.45, so there is no sign of overfitting.
-3. **It does not win everywhere.** On Bolivia, a flood that no model here had seen, Otsu scores 0.474 and the U-Net 0.463. With 15 images this is too close to call.
-4. **In Aceh it found 88% of the flood.** Compared with the map that UNOSAT drew from a photo one day later, the agreement is 0.73, against 0.58 for Otsu. Two UNOSAT maps of this flood agree with each other at 0.61.
-5. **It misses water under trees and between houses.** In Aceh it found 93% of the flooded farmland, 52% of the water under trees and 30% in built-up areas.
-6. **New water is harder than all water.** Comparing 28 November with 4 November and checking only the new water against the UNOSAT radar map, the agreement is 0.43. Otsu does better here, with 0.52.
-7. **The Rust filter is 41 times faster than SciPy, and as fast as Numba.** An image of 8192 × 8192 pixels takes 0.23 seconds on two processor cores. The gain over Numba is not speed but a ready-built package without a compiler or warm-up.
+1. **Closer to the reference than Copernicus in five of six places.** The six floods were kept closed until every setting was fixed, and then scored once. The average is 0.39 for this model and 0.23 for Copernicus.
 
-**What this means for decisions.** The maps can show where to look first. They cannot decide who receives aid or that a place is safe. Before they guide policy, they need checks on the ground and tests on more Indonesian floods.
+   | Place | This model | Copernicus | Both together |
+   |---|---|---|---|
+   | Banda Aceh, 8 May 2020 | 0.485 | 0.378 | 0.526 |
+   | Makassar and Maros, 4 January 2023 | 0.382 | 0.154 | 0.394 |
+   | South Sulawesi, 17 November 2022 | 0.179 | 0.123 | 0.182 |
+   | Johor, Malaysia, 15 December 2019 | 0.679 | 0.290 | 0.682 |
+   | Capiz, Philippines, 1 November 2022 | 0.411 | 0.429 | 0.429 |
+   | North-west Sri Lanka, 4 June 2024 | 0.210 | 0.028 | 0.213 |
+   | **Average** | **0.391** | **0.234** | **0.404** |
 
-## How to read the dashboard
+2. **The two maps fail in different ways.** 91% of what Copernicus marks is right, but it finds 24% of the flood. This model finds 53%, and 61% of its marks are right. So the dashboard shows both together and lets you see who found what.
+3. **The result does not depend on luck in training.** Two more trainings with other random numbers score 0.379 on average.
+4. **It also works abroad.** On ten floods in ten other countries it scores 0.65 at 20 m, against 0.57 for a simple rule that marks what became dark. The Copernicus team measured 0.56 for its own map on the same collection, but not on exactly these images.
+5. **The first version lost to Copernicus in Indonesia.** In Demak and Jakarta it scored 0.29 to 0.54, Copernicus 0.31 to 0.67. Land looks about 2.2 dB brighter in the images that the browser reads than in the training images, and the model had learned the wrong darkness. Training with changed brightness and with 12 flood maps of tropical Asia fixed this. Those places were then used for development, so their new scores (0.50 to 0.70) are not a test.
+6. **The level is still moderate.** In South Sulawesi and Sri Lanka neither map is good.
 
-Every page fits on one screen.
+**What this means for decisions.** The maps can show where to look first. They cannot decide who receives aid or that a place is safe. Use both maps next to each other, and check on the ground.
+
+## How to use the dashboard
+
+Every page fits on one screen, on a laptop and on a phone.
 
 | Page | What it shows | What to do |
 |---|---|---|
-| **Aceh flood** | Two views of the same coast | Drag the divider, or use the arrow keys. **Left side** and **Right side** choose the views. **Check** colours the map: blue is found, orange is missed, yellow is not in the photo map |
-| **Accuracy** | Scores of the U-Net and of logistic regression | **Unseen floods** shows every flood that was left out of training. **Final test** shows the images that were opened once, with 95% intervals as bars |
-| **Cut-off** | What happens when the model must be more or less sure | Move **Call it water from**. A low value finds more flood and gives more false alarms. **Back to the tested cut-off** returns to 35% |
-| **Batang Hari** | The river in Jambi before the flood of December 2026 | The newest image was taken one day before the river was reported to rise. It is an example, not a tested result |
-| **Package** | Python code and the speed test | **Copy code** copies the example |
-| **Limits** | What the maps can and cannot support | Read this before using a number |
+| **Map** | All of Indonesia, coloured by the flooded area that Copernicus reported in the last 12 days | Click a place, search for it in **Find a place**, or press **My place**. In a regency or district, press **Map the flood in this image**. It takes about 10 to 40 seconds |
+| **Aceh 2025** | One large flood, seen by both maps | Drag the divider, or use the arrow keys. **Check** colours a map: blue is right, orange is missed, yellow is not in the UNOSAT map |
+| **Accuracy** | Both maps against reference flood maps | Switch between **Indonesia and Asia** and **10 other countries** |
+| **How it works** | Radar, comparing, marking, and how Copernicus does it | Go through the four steps |
+| **Package** | The Python package and its speed | **Copy code** copies the example |
 
-In the table on the Accuracy page, *Per image* is the average IoU per image, *All pixels* is the IoU over all pixels together, *Correct marks* is the share of marked water that is right, and *Flood found* is the share of the water that was marked.
+On the map, **Images up to** looks back in time: choose a date and the map uses the newest image before it. **Show** switches between the flood found here, the flood reported by Copernicus, both maps compared, and the radar images. The address in the browser keeps the place and the date, so it can be shared.
 
-![The cut-off page, with found, missed and extra water in Aceh](docs/dashboard-cutoff.webp)
+![The flood in Demak on 19 March 2024: blue was found by both maps, light blue only by this model, orange only by Copernicus](docs/map-place.webp)
+
+Demak is one of the places the final model was trained with, so this picture shows the page, not the accuracy.
 
 ## Method
 
-- **Data.** [Sen1Floods11](https://openaccess.thecvf.com/content_CVPRW_2020/html/w11/Bonafilia_Sen1Floods11_A_Georeferenced_Dataset_to_Train_and_Test_Deep_Learning_CVPRW_2020_paper.html): 446 radar images of 512 × 512 pixels from 11 floods, with water drawn by hand. After removing images without usable data, 251 are for training, 86 for validation, 88 for the test and 15 for Bolivia.
-- **Model.** A U-Net with a ResNet-18 encoder on VV, VH and their difference. The final model is the average of five trainings.
-- **Tuning.** 60 Optuna trials. A trial is scored only on floods that were left out of its training. The best trial reached 0.401, but only 0.372 when trained again with other random seeds. The choice was therefore made on the average of three seeds: 0.378, against 0.362 without tuning.
-- **One cut-off for every flood.** Water is a probability above 35%. Chosen without the flood itself, the cut-off is always 30% or 35%, so it does not depend on one place.
-- **Calibration.** Where the model says 75%, 75% of the pixels are water.
-- **Rules fixed in advance.** Missing pixels are left out. A dry image with a dry prediction scores 1. Water patches under 100 pixels (1 hectare) are removed. The rules for Aceh were also written before the model saw the images.
-- **Aceh.** Radar images of 4 and 28 November 2025 from the same satellite path. Pixels that are under water at least 80% of the time are left out, so the sea does not raise the score.
+**Where the images come from.** Sentinel-1 radar, corrected for terrain, from the [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc), free and without an account. Most places in Indonesia are seen every 6 to 12 days, usually available about a day later. So the map is as new as the last satellite pass, not live.
 
-The notebooks are in [`training`](training), in order, with their result tables in [`training/results`](training/results).
+**How a map is made.** The browser takes the newest image and up to three images from the same satellite path that are at least 30 days older. The older ones are joined by their middle value, so one earlier flood does not count as normal. A network then gives every pixel a probability of flood and of any water. A pixel is marked as flood when the network gives more than 20% **and** the spot itself is dark: VV below -13 dB, averaged over about 60 m. The network knows the past and finds the place, the darkness draws the edge.
+
+**How Copernicus does it.** The [Global Flood Monitoring](https://global-flood.emergency.copernicus.eu/technical-information/glofas-gfm/) service uses only the VV channel and three rules: one image with a threshold, change against the image before, and change against years of history. Flood is where at least two agree. Towns, dense forest, steep slopes and other places where radar is unreliable are left out.
+
+**Training.**
+- Data: [Kuro Siwo](https://github.com/Orion-AI-Lab/KuroSiwo), 43 floods in 31 countries, drawn by experts, each with one image during and two before the flood. 33 floods are for training and development, 10 for the test. None is in Indonesia. Added to that are 12 flood maps by UNOSAT from eight places in Indonesia, Vietnam, Thailand and Laos, with radar images from the same source as the dashboard.
+- Model: a U-Net with a ResNet-18 encoder, 14 million weights. It sees three images in VV and VH and their change.
+- Floods are never split. During development a model is always scored on floods and places it did not see. Every flood counts the same, so two very large floods cannot decide the result.
+- Tuning: 20 Optuna trials on four groups of floods. The largest gains came from adding older images (0.49 to 0.60) and longer training, not from fine tuning. Averaging two networks gained at most 0.006, so the dashboard uses one.
+- During training the images are made brighter, darker and noisier at random, so the model does not depend on how one provider prepares them.
+- On the 12 Asian maps the network alone scores 0.49, darkness alone 0.54, both together 0.59. When the limits are chosen without the place that is scored, it is still 0.59, so the choice is not luck. In the closed test the darkness limit made no difference (0.391 with, 0.395 without). On the ten floods abroad it costs some (0.65 with, 0.69 without), because those images are prepared differently.
+- One model reads pixels of 20, 40 and 80 metres, because a large regency is read with larger pixels.
+
+**Rules fixed before the final test.** Settings, cut-offs, test places, and which of three trainings is published were written down before each closed test, and each was run once. The ten floods abroad were opened a second time for the final model. Nothing was chosen with them. Permanent water (at least 80% of the time, JRC) is left out.
+
+The notebooks are in [`training`](training), in order, with their result tables in [`training/results`](training/results). Notebooks 01 to 05 are version 1, which looks at one image only.
 
 ## Python package
 
 ```python
 import floodmask as fm
 
-clean = fm.lee_filter(vv)           # less speckle, input in dB
-water = fm.otsu_water(vh)           # quick mask without a model
-fm.area_km2(water)                  # area of 10 m pixels
+# dB, same grid: the newest image and up to three older ones, each as (VV, VH)
+model = fm.ChangeModel("dashboard/model/floodmask-indonesia.onnx")
+flood, normal_water = model.map((vv, vh), [(vv1, vh1), (vv2, vh2), (vv3, vh3)])
+fm.area_km2(flood, pixel_m=20)
 
-model = fm.Model("floodmask.onnx")  # a model exported by notebook 04
-water = model.water(vv, vh)         # images of any size
+clean = fm.lee_filter(vv)           # less speckle
+water = fm.otsu_water(vh)           # quick mask without a model
 ```
 
-The pixel loops (speckle filter, Otsu threshold, removal of small patches) are written in Rust with [PyO3](https://pyo3.rs). The network runs in ONNX Runtime.
-
-The trained model is not included, because the training images have no stated licence. Notebook 04 trains and exports it in about ten minutes on an L4 GPU.
+The pixel loops (speckle filter, Otsu threshold, removal of small patches) are written in Rust with [PyO3](https://pyo3.rs). The filter is 41 times faster than SciPy and as fast as Numba, without a compiler or warm-up. The networks run in ONNX Runtime.
 
 ## Run it locally
 
-**Dashboard**, no installation needed:
+**Dashboard**, no installation needed, but an internet connection is:
 
 ```bash
 python -m http.server 8000 --directory dashboard
 ```
 
-Then open http://localhost:8000.
+Then open http://localhost:8000. To refresh the flooded area per regency: `pip install pillow`, then `python analysis/latest.py` (about 2 minutes). On GitHub this runs twice a day.
 
 **Package**, needs [Rust](https://rustup.rs) and Python 3.10 or newer:
 
@@ -85,30 +104,28 @@ cargo test
 python benchmarks/speed.py          # also needs: pip install numba scipy
 ```
 
-**Everything from the start:**
-
-1. Run `training/01` to `training/04` on a GPU, for example in Google Colab.
-2. Run `training/05_sumatra_images.ipynb` with your own Google Earth Engine project, and unpack the result and the UNOSAT shapefiles in one folder.
-3. Build the maps and the numbers of the dashboard:
-
-```bash
-pip install geopandas rasterio pillow
-python analysis/sumatra.py floodmask.onnx IMAGES_FOLDER dashboard/data
-python analysis/dashboard_data.py
-```
+**Training**: run `training/06_before_and_after.ipynb` on a GPU, for example an L4 in Google Colab. Reading the data takes about 20 minutes, everything about 6 hours.
 
 ## Limits
 
-- The training data hold 10 floods, none in Indonesia. Intervals over so few floods are only a rough guide.
-- The scores differ a lot between floods: 0.70 on the Mekong, 0.10 in Somalia, where most images hold very little water.
-- UNOSAT maps are also made from satellites. The Aceh scores measure agreement between maps, not truth on the ground. The photo was taken a day after the radar image, so part of the difference is real change.
-- Aceh is one flood. A good score there does not promise the same elsewhere in Indonesia.
-- New water is not always damage. Rice fields are also flooded on purpose for planting.
+- The model misses about half of the flood and about four in ten of its marks are wrong, on average over the six test places. A number of square kilometres is an indication, not a measurement.
+- Six places are few. Another flood can score better or worse than all of them.
+- Part of the agreement comes from the method: UNOSAT maps are often made with a darkness limit too, and the EOS-RS maps are made automatically.
+- The satellite passes every few days. A flood that comes and goes between two passes is not seen.
+- Radar misses water between houses and under trees. No blue does not mean no water.
+- New water is not always damage. Rice fields are also flooded on purpose for planting, and the map cannot tell the difference.
+- The reference maps are also made from radar. The scores in Asia measure agreement between maps, not truth on the ground.
+- The maps do not show depth, damage or what happens next.
+- Borders are simplified and can be off by a few hundred metres.
+- The dashboard depends on free services of Microsoft, Copernicus and OpenStreetMap. When one is down, the page says so.
 
 ## Sources and licences
 
-- Code: [MIT](LICENSE).
-- Radar and photos: contains modified Copernicus Sentinel data 2025 and 2026, processed in Google Earth Engine.
-- Reference maps for Aceh: [UNOSAT](https://unosat.org), product FL20251126IDN, CC BY-SA. The derived map layers in `dashboard/data` carry the same licence.
-- Permanent water: JRC Global Surface Water. Land cover: ESA WorldCover 2021, CC BY 4.0.
-- Map library: [Leaflet](https://leafletjs.com). Typeface: Overpass, SIL Open Font License.
+- Code: [MIT](LICENSE). The model file is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It is trained on [Kuro Siwo](https://arxiv.org/abs/2311.12056) by Bountos et al., 2024 (CC BY 4.0), and on flood maps by UNOSAT (CC BY-SA).
+- Radar and photos: contains modified Copernicus Sentinel data 2015 to 2027. Terrain correction: Microsoft Planetary Computer and Catalyst.
+- Flood layer: Copernicus Emergency Management Service, Global Flood Monitoring.
+- Reference maps: [UNOSAT](https://unosat.org), CC BY-SA, for Indonesia, Malaysia, the Philippines, Sri Lanka, Vietnam, Thailand and Laos, and [EOS-RS](https://data.humdata.org/dataset/e8d0c9c0-6b80-4a8b-aa34-1df39e9a1aab) flood proxy maps, CC BY, for Banda Aceh, Makassar and South Sulawesi. The Aceh layers in `dashboard/data` carry the UNOSAT licence. The notebook lists every file.
+- Borders: [wilayah_boundaries](https://github.com/cahyadsn/wilayah_boundaries) by Cahya DSN, MIT, after Kepmendagri 300.2.2-2430 of 2025. Street map: [OpenStreetMap](https://www.openstreetmap.org/copyright).
+- Permanent water: JRC Global Surface Water.
+- Version 1 data: [Sen1Floods11](https://openaccess.thecvf.com/content_CVPRW_2020/html/w11/Bonafilia_Sen1Floods11_A_Georeferenced_Dataset_to_Train_and_Test_Deep_Learning_CVPRW_2020_paper.html). Those weights are not shared, because the images have no stated licence.
+- Libraries: [Leaflet](https://leafletjs.com), [geotiff.js](https://geotiffjs.github.io), [ONNX Runtime Web](https://onnxruntime.ai). Typeface: Overpass, SIL Open Font License.

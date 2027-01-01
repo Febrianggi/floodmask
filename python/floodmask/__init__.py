@@ -8,8 +8,8 @@ import numpy as np
 
 from . import _core
 
-__version__ = "0.1.0"
-__all__ = ["lee_filter", "otsu_threshold", "otsu_water", "remove_small", "area_km2", "Model"]
+__version__ = "0.2.0"
+__all__ = ["lee_filter", "otsu_threshold", "otsu_water", "remove_small", "area_km2", "Model", "ChangeModel"]
 
 LOOKS = 4.4  # equivalent number of looks, Sentinel-1 IW GRD high resolution
 
@@ -60,4 +60,8 @@ def __getattr__(name):
         from ._model import Model
 
         return Model
+    if name == "ChangeModel":
+        from ._change import ChangeModel
+
+        return ChangeModel
     raise AttributeError(f"module 'floodmask' has no attribute {name!r}")

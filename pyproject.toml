@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "floodmask"
-version = "0.1.0"
+version = "0.2.0"
 description = "Water maps from Sentinel-1 radar images, with a Rust core"
 readme = "README.md"
 license = "MIT"

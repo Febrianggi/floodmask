@@ -1,0 +1,45 @@
+{
+ "network": {
+  "kind": "multi",
+  "batch": 64,
+  "arch": "Unet",
+  "encoder": "resnet18",
+  "lr": 0.0028863248094750196,
+  "wd": 0.009394174934266234,
+  "dice": 0.8177431676599428,
+  "smooth": 0.009743839788468989,
+  "flood_weight": 1.313407615493248,
+  "balance": 0.7999903819854994,
+  "dry": 0.15981419442121297,
+  "shift": 1.0,
+  "noise": 0.3789673179376923,
+  "pre_drop": 0.2942656650288783,
+  "coarse": 0.5691667531017848,
+  "mix": {
+   "1": 0.1,
+   "2": 0.4,
+   "4": 0.35,
+   "8": 0.15
+  },
+  "floor": 0.4,
+  "channel": 0.7,
+  "wind": 0.0,
+  "vv_floor": -18.0,
+  "vh_floor": -20.0
+ },
+ "seeds": [
+  101,
+  102,
+  103
+ ],
+ "published_seed": 101,
+ "rounds": 12,
+ "tiles_per_round": 14000,
+ "cut": [
+  0.2,
+  0.2
+ ],
+ "vv_limit_db": -13,
+ "limit_window_m": 60,
+ "earlier_image": "middle value of up to three images of the same orbit, at least 30 days older"
+}

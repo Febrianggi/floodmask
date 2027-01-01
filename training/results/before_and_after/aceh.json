@@ -1,0 +1,68 @@
+{
+ "floodmask": {
+  "new": {
+   "iou": 0.693,
+   "precision": 0.771,
+   "recall": 0.873
+  },
+  "new inside": {
+   "iou": 0.735,
+   "precision": 0.799,
+   "recall": 0.903
+  },
+  "all": {
+   "iou": 0.654,
+   "precision": 0.887,
+   "recall": 0.713
+  },
+  "all inside": {
+   "iou": 0.756,
+   "precision": 0.919,
+   "recall": 0.81
+  }
+ },
+ "Copernicus": {
+  "new": {
+   "iou": 0.498,
+   "precision": 0.823,
+   "recall": 0.558
+  },
+  "new inside": {
+   "iou": 0.578,
+   "precision": 0.823,
+   "recall": 0.66
+  },
+  "all": {
+   "iou": 0.559,
+   "precision": 0.915,
+   "recall": 0.59
+  },
+  "all inside": {
+   "iou": 0.738,
+   "precision": 0.916,
+   "recall": 0.791
+  }
+ },
+ "together": {
+  "new": {
+   "iou": 0.69,
+   "precision": 0.749,
+   "recall": 0.898
+  },
+  "new inside": {
+   "iou": 0.73,
+   "precision": 0.771,
+   "recall": 0.932
+  },
+  "all": {
+   "iou": 0.69,
+   "precision": 0.873,
+   "recall": 0.767
+  },
+  "all inside": {
+   "iou": 0.802,
+   "precision": 0.899,
+   "recall": 0.881
+  }
+ }
+}

@@ -1,0 +1,61 @@
+place,map,pixels,iou,precision,recall
+"South Sulawesi, 17 November 2022",floodmask,all,0.179,0.232,0.442
+"South Sulawesi, 17 November 2022",Copernicus,all,0.123,0.986,0.124
+"South Sulawesi, 17 November 2022",together,all,0.182,0.234,0.448
+"South Sulawesi, 17 November 2022","floodmask, seed 102",all,0.179,0.23,0.443
+"South Sulawesi, 17 November 2022","floodmask, seed 103",all,0.173,0.221,0.443
+"South Sulawesi, 17 November 2022",darkness alone,all,0.004,0.004,0.449
+"South Sulawesi, 17 November 2022",network alone,all,0.188,0.214,0.611
+"South Sulawesi, 17 November 2022",floodmask,GFM answers,0.196,0.248,0.485
+"South Sulawesi, 17 November 2022",Copernicus,GFM answers,0.143,0.986,0.143
+"South Sulawesi, 17 November 2022",together,GFM answers,0.199,0.25,0.491
+"Makassar and Maros, 4 January 2023",floodmask,all,0.382,0.91,0.397
+"Makassar and Maros, 4 January 2023",Copernicus,all,0.154,0.995,0.154
+"Makassar and Maros, 4 January 2023",together,all,0.394,0.912,0.409
+"Makassar and Maros, 4 January 2023","floodmask, seed 102",all,0.38,0.9,0.397
+"Makassar and Maros, 4 January 2023","floodmask, seed 103",all,0.382,0.912,0.397
+"Makassar and Maros, 4 January 2023",darkness alone,all,0.362,0.795,0.399
+"Makassar and Maros, 4 January 2023",network alone,all,0.611,0.75,0.767
+"Makassar and Maros, 4 January 2023",floodmask,GFM answers,0.466,0.914,0.487
+"Makassar and Maros, 4 January 2023",Copernicus,GFM answers,0.198,0.995,0.198
+"Makassar and Maros, 4 January 2023",together,GFM answers,0.481,0.915,0.503
+"Banda Aceh, 8 May 2020",floodmask,all,0.485,0.745,0.582
+"Banda Aceh, 8 May 2020",Copernicus,all,0.378,0.923,0.39
+"Banda Aceh, 8 May 2020",together,all,0.526,0.753,0.637
+"Banda Aceh, 8 May 2020","floodmask, seed 102",all,0.484,0.743,0.582
+"Banda Aceh, 8 May 2020","floodmask, seed 103",all,0.482,0.739,0.582
+"Banda Aceh, 8 May 2020",darkness alone,all,0.457,0.678,0.584
+"Banda Aceh, 8 May 2020",network alone,all,0.44,0.486,0.821
+"Banda Aceh, 8 May 2020",floodmask,GFM answers,0.551,0.761,0.667
+"Banda Aceh, 8 May 2020",Copernicus,GFM answers,0.492,0.923,0.513
+"Banda Aceh, 8 May 2020",together,GFM answers,0.605,0.769,0.739
+"Johor, Malaysia, 15 December 2019",floodmask,all,0.679,0.909,0.729
+"Johor, Malaysia, 15 December 2019",Copernicus,all,0.29,0.947,0.294
+"Johor, Malaysia, 15 December 2019",together,all,0.682,0.902,0.736
+"Johor, Malaysia, 15 December 2019","floodmask, seed 102",all,0.683,0.914,0.73
+"Johor, Malaysia, 15 December 2019","floodmask, seed 103",all,0.687,0.909,0.737
+"Johor, Malaysia, 15 December 2019",darkness alone,all,0.757,0.892,0.834
+"Johor, Malaysia, 15 December 2019",network alone,all,0.542,0.607,0.835
+"Johor, Malaysia, 15 December 2019",floodmask,GFM answers,0.739,0.921,0.789
+"Johor, Malaysia, 15 December 2019",Copernicus,GFM answers,0.44,0.947,0.451
+"Johor, Malaysia, 15 December 2019",together,GFM answers,0.742,0.91,0.801
+"Capiz, Philippines, 1 November 2022",floodmask,all,0.411,0.497,0.704
+"Capiz, Philippines, 1 November 2022",Copernicus,all,0.429,0.967,0.435
+"Capiz, Philippines, 1 November 2022",together,all,0.429,0.506,0.738
+"Capiz, Philippines, 1 November 2022","floodmask, seed 102",all,0.333,0.388,0.702
+"Capiz, Philippines, 1 November 2022","floodmask, seed 103",all,0.329,0.381,0.705
+"Capiz, Philippines, 1 November 2022",darkness alone,all,0.192,0.208,0.71
+"Capiz, Philippines, 1 November 2022",network alone,all,0.373,0.393,0.88
+"Capiz, Philippines, 1 November 2022",floodmask,GFM answers,0.426,0.502,0.738
+"Capiz, Philippines, 1 November 2022",Copernicus,GFM answers,0.484,0.967,0.492
+"Capiz, Philippines, 1 November 2022",together,GFM answers,0.446,0.512,0.776
+"North-west Sri Lanka, 4 June 2024",floodmask,all,0.21,0.393,0.311
+"North-west Sri Lanka, 4 June 2024",Copernicus,all,0.028,0.629,0.029
+"North-west Sri Lanka, 4 June 2024",together,all,0.213,0.394,0.317
+"North-west Sri Lanka, 4 June 2024","floodmask, seed 102",all,0.218,0.397,0.327
+"North-west Sri Lanka, 4 June 2024","floodmask, seed 103",all,0.22,0.395,0.331
+"North-west Sri Lanka, 4 June 2024",darkness alone,all,0.237,0.293,0.551
+"North-west Sri Lanka, 4 June 2024",network alone,all,0.218,0.305,0.432
+"North-west Sri Lanka, 4 June 2024",floodmask,GFM answers,0.214,0.391,0.32
+"North-west Sri Lanka, 4 June 2024",Copernicus,GFM answers,0.036,0.629,0.037
+"North-west Sri Lanka, 4 June 2024",together,GFM answers,0.218,0.392,0.328

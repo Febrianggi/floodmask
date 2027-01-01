@@ -1,0 +1,291 @@
+country,pixel_m,water,flood_id,hit,extra,missed,iou,map
+Sri Lanka,20,flood,205,15316,444,18813,0.443,floodmask
+Greece,20,flood,277,1239146,267166,142002,0.7518,floodmask
+Honduras,20,flood,321,152238,58536,71287,0.5397,floodmask
+France,20,flood,411,19651,4162,5131,0.6789,floodmask
+Romania,20,flood,445,77089,26746,4484,0.7117,floodmask
+Malawi,20,flood,561,68996,6611,15459,0.7576,floodmask
+Australia,20,flood,562,190169,13319,44926,0.7655,floodmask
+Cameroon,20,flood,1111002,17597,433,10657,0.6134,floodmask
+Nepal,20,flood,1111007,2217590,404082,1144420,0.5888,floodmask
+USA,20,flood,1111013,2856855,822929,969554,0.6145,floodmask
+Sri Lanka,20,water,205,28367,6151,20800,0.5128,floodmask
+Greece,20,water,277,1416802,298294,156451,0.757,floodmask
+Honduras,20,water,321,214350,72751,87828,0.5717,floodmask
+France,20,water,411,25415,9859,6078,0.6146,floodmask
+Romania,20,water,445,141270,42450,13644,0.7158,floodmask
+Malawi,20,water,561,90091,7772,14052,0.805,floodmask
+Australia,20,water,562,235884,22203,12894,0.8705,floodmask
+Cameroon,20,water,1111002,25448,3400,9907,0.6566,floodmask
+Nepal,20,water,1111007,4185897,396441,1372384,0.703,floodmask
+USA,20,water,1111013,5121669,1593496,950528,0.6681,floodmask
+Sri Lanka,40,flood,205,4042,110,4687,0.4573,floodmask
+Greece,40,flood,277,311757,63282,33449,0.7632,floodmask
+Honduras,40,flood,321,38722,16504,18165,0.5276,floodmask
+France,40,flood,411,4988,825,1289,0.7023,floodmask
+Romania,40,flood,445,18838,5828,1112,0.7308,floodmask
+Malawi,40,flood,561,17058,1422,3597,0.7727,floodmask
+Australia,40,flood,562,39015,4371,12149,0.7025,floodmask
+Cameroon,40,flood,1111002,4613,144,2525,0.6335,floodmask
+Nepal,40,flood,1111007,566638,87818,280858,0.6058,floodmask
+USA,40,flood,1111013,742022,174276,227052,0.649,floodmask
+Sri Lanka,40,water,205,6832,1114,5693,0.5009,floodmask
+Greece,40,water,277,354839,62974,38473,0.7777,floodmask
+Honduras,40,water,321,52870,16559,23896,0.5665,floodmask
+France,40,water,411,6285,1459,1727,0.6636,floodmask
+Romania,40,water,445,34135,9721,3274,0.7243,floodmask
+Malawi,40,water,561,21736,1057,3265,0.8341,floodmask
+Australia,40,water,562,52415,7522,1830,0.8486,floodmask
+Cameroon,40,water,1111002,6666,1115,2273,0.663,floodmask
+Nepal,40,water,1111007,1054916,98087,340787,0.7062,floodmask
+USA,40,water,1111013,1292444,308301,238993,0.7025,floodmask
+Sri Lanka,80,flood,205,482,2,1723,0.2184,floodmask
+Greece,80,flood,277,71885,9825,14269,0.749,floodmask
+Honduras,80,flood,321,4991,1668,4160,0.4613,floodmask
+France,80,flood,411,829,86,686,0.5178,floodmask
+Romania,80,flood,445,4064,1030,772,0.6928,floodmask
+Malawi,80,flood,561,3867,752,1359,0.6469,floodmask
+Australia,80,flood,562,9974,1101,2895,0.714,floodmask
+Nepal,80,flood,1111007,126058,22682,85539,0.5381,floodmask
+USA,80,flood,1111013,162576,22759,76513,0.6209,floodmask
+Sri Lanka,80,water,205,1033,104,2103,0.3188,floodmask
+Greece,80,water,277,79110,6500,19127,0.7553,floodmask
+Honduras,80,water,321,6869,475,6198,0.5072,floodmask
+France,80,water,411,1040,113,866,0.5151,floodmask
+Romania,80,water,445,6057,986,3000,0.6031,floodmask
+Malawi,80,water,561,4881,102,1431,0.761,floodmask
+Australia,80,water,562,12884,1370,769,0.8576,floodmask
+Nepal,80,water,1111007,239137,14522,108576,0.6602,floodmask
+USA,80,water,1111013,269952,27114,107577,0.6671,floodmask
+Sri Lanka,20,flood,205,15327,403,18802,0.4438,"floodmask, seed 102"
+Greece,20,flood,277,1238940,258451,142208,0.7556,"floodmask, seed 102"
+Honduras,20,flood,321,152800,60037,70725,0.5389,"floodmask, seed 102"
+France,20,flood,411,19539,3538,5243,0.6899,"floodmask, seed 102"
+Romania,20,flood,445,76943,24159,4630,0.7277,"floodmask, seed 102"
+Malawi,20,flood,561,68987,6576,15468,0.7578,"floodmask, seed 102"
+Australia,20,flood,562,141844,11955,93251,0.5742,"floodmask, seed 102"
+Cameroon,20,flood,1111002,16783,475,11471,0.5842,"floodmask, seed 102"
+Nepal,20,flood,1111007,2211200,397913,1150810,0.5881,"floodmask, seed 102"
+USA,20,flood,1111013,2834752,700320,991657,0.6262,"floodmask, seed 102"
+Sri Lanka,20,water,205,28411,5927,20756,0.5157,"floodmask, seed 102"
+Greece,20,water,277,1417188,288547,156065,0.7612,"floodmask, seed 102"
+Honduras,20,water,321,214366,71574,87812,0.5736,"floodmask, seed 102"
+France,20,water,411,25210,8008,6283,0.6382,"floodmask, seed 102"
+Romania,20,water,445,141327,41451,13587,0.7197,"floodmask, seed 102"
+Malawi,20,water,561,89907,7697,14236,0.8039,"floodmask, seed 102"
+Australia,20,water,562,236830,24681,11948,0.8661,"floodmask, seed 102"
+Cameroon,20,water,1111002,24913,3797,10442,0.6363,"floodmask, seed 102"
+Nepal,20,water,1111007,4175144,380526,1383137,0.703,"floodmask, seed 102"
+USA,20,water,1111013,5111297,1447934,960900,0.6797,"floodmask, seed 102"
+Sri Lanka,40,flood,205,4098,114,4631,0.4634,"floodmask, seed 102"
+Greece,40,flood,277,311980,64271,33226,0.7619,"floodmask, seed 102"
+Honduras,40,flood,321,38567,16408,18320,0.5262,"floodmask, seed 102"
+France,40,flood,411,4993,793,1284,0.7062,"floodmask, seed 102"
+Romania,40,flood,445,18795,5553,1155,0.737,"floodmask, seed 102"
+Malawi,40,flood,561,17099,1469,3556,0.7729,"floodmask, seed 102"
+Australia,40,flood,562,37276,4125,13888,0.6742,"floodmask, seed 102"
+Cameroon,40,flood,1111002,4587,142,2551,0.6301,"floodmask, seed 102"
+Nepal,40,flood,1111007,568357,90994,279139,0.6056,"floodmask, seed 102"
+USA,40,flood,1111013,748913,186724,220161,0.648,"floodmask, seed 102"
+Sri Lanka,40,water,205,6906,986,5619,0.5111,"floodmask, seed 102"
+Greece,40,water,277,355880,65923,37432,0.7749,"floodmask, seed 102"
+Honduras,40,water,321,52594,16191,24172,0.5658,"floodmask, seed 102"
+France,40,water,411,6292,1418,1720,0.6672,"floodmask, seed 102"
+Romania,40,water,445,34063,9610,3346,0.7245,"floodmask, seed 102"
+Malawi,40,water,561,21796,1238,3205,0.8307,"floodmask, seed 102"
+Australia,40,water,562,52434,6972,1811,0.8565,"floodmask, seed 102"
+Cameroon,40,water,1111002,6624,1249,2315,0.6502,"floodmask, seed 102"
+Nepal,40,water,1111007,1058929,100430,336774,0.7078,"floodmask, seed 102"
+USA,40,water,1111013,1306805,328075,224632,0.7028,"floodmask, seed 102"
+Sri Lanka,80,flood,205,499,3,1706,0.226,"floodmask, seed 102"
+Greece,80,flood,277,73235,11037,12919,0.7535,"floodmask, seed 102"
+Honduras,80,flood,321,5013,1573,4138,0.4675,"floodmask, seed 102"
+France,80,flood,411,879,82,636,0.5504,"floodmask, seed 102"
+Romania,80,flood,445,4084,1117,752,0.686,"floodmask, seed 102"
+Malawi,80,flood,561,3913,699,1313,0.6604,"floodmask, seed 102"
+Australia,80,flood,562,11016,1215,1853,0.7822,"floodmask, seed 102"
+Nepal,80,flood,1111007,128603,22812,82994,0.5486,"floodmask, seed 102"
+USA,80,flood,1111013,169766,27467,69323,0.6369,"floodmask, seed 102"
+Sri Lanka,80,water,205,1053,140,2083,0.3214,"floodmask, seed 102"
+Greece,80,water,277,81158,7787,17079,0.7655,"floodmask, seed 102"
+Honduras,80,water,321,6909,458,6158,0.5108,"floodmask, seed 102"
+France,80,water,411,1089,152,817,0.5292,"floodmask, seed 102"
+Romania,80,water,445,6191,1207,2866,0.6032,"floodmask, seed 102"
+Malawi,80,water,561,4945,108,1367,0.7702,"floodmask, seed 102"
+Australia,80,water,562,13016,1434,637,0.8627,"floodmask, seed 102"
+Nepal,80,water,1111007,244180,18085,103533,0.6675,"floodmask, seed 102"
+USA,80,water,1111013,284535,34919,92994,0.6899,"floodmask, seed 102"
+Sri Lanka,20,flood,205,15334,435,18795,0.4436,"floodmask, seed 103"
+Greece,20,flood,277,1238708,251910,142440,0.7585,"floodmask, seed 103"
+Honduras,20,flood,321,152756,59917,70769,0.5389,"floodmask, seed 103"
+France,20,flood,411,19573,3624,5209,0.689,"floodmask, seed 103"
+Romania,20,flood,445,76965,24283,4608,0.7271,"floodmask, seed 103"
+Malawi,20,flood,561,68757,6658,15698,0.7546,"floodmask, seed 103"
+Australia,20,flood,562,166201,12360,68894,0.6716,"floodmask, seed 103"
+Cameroon,20,flood,1111002,16960,438,11294,0.5911,"floodmask, seed 103"
+Nepal,20,flood,1111007,2209578,378140,1152432,0.5908,"floodmask, seed 103"
+USA,20,flood,1111013,2853134,727392,973275,0.6265,"floodmask, seed 103"
+Sri Lanka,20,water,205,28696,6124,20471,0.519,"floodmask, seed 103"
+Greece,20,water,277,1416086,283609,157167,0.7626,"floodmask, seed 103"
+Honduras,20,water,321,214886,72675,87292,0.5733,"floodmask, seed 103"
+France,20,water,411,25219,8554,6274,0.6297,"floodmask, seed 103"
+Romania,20,water,445,141356,40558,13558,0.7232,"floodmask, seed 103"
+Malawi,20,water,561,90006,8029,14137,0.8024,"floodmask, seed 103"
+Australia,20,water,562,235290,22050,13488,0.8688,"floodmask, seed 103"
+Cameroon,20,water,1111002,24983,3344,10372,0.6456,"floodmask, seed 103"
+Nepal,20,water,1111007,4177567,386027,1380714,0.7028,"floodmask, seed 103"
+USA,20,water,1111013,5130113,1491404,942084,0.6783,"floodmask, seed 103"
+Sri Lanka,40,flood,205,4110,111,4619,0.4649,"floodmask, seed 103"
+Greece,40,flood,277,312075,66006,33131,0.7589,"floodmask, seed 103"
+Honduras,40,flood,321,38837,16411,18050,0.5299,"floodmask, seed 103"
+France,40,flood,411,5025,874,1252,0.7027,"floodmask, seed 103"
+Romania,40,flood,445,18754,5658,1196,0.7323,"floodmask, seed 103"
+Malawi,40,flood,561,17026,1410,3629,0.7716,"floodmask, seed 103"
+Australia,40,flood,562,37798,4591,13366,0.6779,"floodmask, seed 103"
+Cameroon,40,flood,1111002,4537,138,2601,0.6236,"floodmask, seed 103"
+Nepal,40,flood,1111007,567233,88506,280263,0.606,"floodmask, seed 103"
+USA,40,flood,1111013,756158,199772,212916,0.6469,"floodmask, seed 103"
+Sri Lanka,40,water,205,6979,1117,5546,0.5116,"floodmask, seed 103"
+Greece,40,water,277,355715,66164,37597,0.7742,"floodmask, seed 103"
+Honduras,40,water,321,53145,16677,23621,0.5687,"floodmask, seed 103"
+France,40,water,411,6349,1610,1663,0.6598,"floodmask, seed 103"
+Romania,40,water,445,34237,10083,3172,0.7209,"floodmask, seed 103"
+Malawi,40,water,561,21823,1307,3178,0.8295,"floodmask, seed 103"
+Australia,40,water,562,52527,7517,1718,0.8505,"floodmask, seed 103"
+Cameroon,40,water,1111002,6579,1132,2360,0.6533,"floodmask, seed 103"
+Nepal,40,water,1111007,1061039,107023,334664,0.7061,"floodmask, seed 103"
+USA,40,water,1111013,1319604,353225,211833,0.7002,"floodmask, seed 103"
+Sri Lanka,80,flood,205,500,3,1705,0.2264,"floodmask, seed 103"
+Greece,80,flood,277,72857,11270,13297,0.7478,"floodmask, seed 103"
+Honduras,80,flood,321,4963,1531,4188,0.4646,"floodmask, seed 103"
+France,80,flood,411,855,85,660,0.5344,"floodmask, seed 103"
+Romania,80,flood,445,4066,1145,770,0.6798,"floodmask, seed 103"
+Malawi,80,flood,561,3899,690,1327,0.6591,"floodmask, seed 103"
+Australia,80,flood,562,11688,1407,1181,0.8187,"floodmask, seed 103"
+Nepal,80,flood,1111007,128106,22691,83491,0.5468,"floodmask, seed 103"
+USA,80,flood,1111013,169733,28056,69356,0.6354,"floodmask, seed 103"
+Sri Lanka,80,water,205,1079,127,2057,0.3307,"floodmask, seed 103"
+Greece,80,water,277,80539,7439,17698,0.7621,"floodmask, seed 103"
+Honduras,80,water,321,6871,533,6196,0.5052,"floodmask, seed 103"
+France,80,water,411,1076,115,830,0.5324,"floodmask, seed 103"
+Romania,80,water,445,6264,1178,2793,0.612,"floodmask, seed 103"
+Malawi,80,water,561,4927,107,1385,0.7676,"floodmask, seed 103"
+Australia,80,water,562,13094,1561,559,0.8607,"floodmask, seed 103"
+Nepal,80,water,1111007,244066,18780,103647,0.6659,"floodmask, seed 103"
+USA,80,water,1111013,283878,33857,93651,0.6901,"floodmask, seed 103"
+Sri Lanka,20,flood,205,24672,4263,9457,0.6426,network alone
+Greece,20,flood,277,1304070,377569,77078,0.7415,network alone
+Honduras,20,flood,321,183652,76815,39873,0.6115,network alone
+France,20,flood,411,22218,5710,2564,0.7287,network alone
+Romania,20,flood,445,79222,32098,2351,0.6969,network alone
+Malawi,20,flood,561,76510,11951,7945,0.7936,network alone
+Australia,20,flood,562,191969,15515,43126,0.766,network alone
+Cameroon,20,flood,1111002,20905,1459,7349,0.7036,network alone
+Nepal,20,flood,1111007,2580097,561652,781913,0.6576,network alone
+USA,20,flood,1111013,2892410,1002405,933999,0.599,network alone
+Sri Lanka,20,water,205,37975,10085,11192,0.6409,network alone
+Greece,20,water,277,1483897,411051,89356,0.7478,network alone
+Honduras,20,water,321,249158,87857,53020,0.6388,network alone
+France,20,water,411,28025,11618,3468,0.6501,network alone
+Romania,20,water,445,143636,48122,11278,0.7074,network alone
+Malawi,20,water,561,97782,13186,6361,0.8334,network alone
+Australia,20,water,562,237522,24986,11256,0.8676,network alone
+Cameroon,20,water,1111002,28920,4443,6435,0.7267,network alone
+Nepal,20,water,1111007,4571554,540710,986727,0.7496,network alone
+USA,20,water,1111013,5157944,1791614,914253,0.6559,network alone
+Sri Lanka,40,flood,205,4772,242,3957,0.5319,network alone
+Greece,40,flood,277,326574,91152,18632,0.7484,network alone
+Honduras,40,flood,321,43458,18819,13429,0.574,network alone
+France,40,flood,411,5272,1013,1005,0.7232,network alone
+Romania,40,flood,445,19156,6889,794,0.7137,network alone
+Malawi,40,flood,561,17997,1938,2658,0.7966,network alone
+Australia,40,flood,562,39268,5590,11896,0.6919,network alone
+Cameroon,40,flood,1111002,5606,403,1532,0.7434,network alone
+Nepal,40,flood,1111007,630216,103766,217280,0.6625,network alone
+USA,40,flood,1111013,743065,201656,226009,0.6347,network alone
+Sri Lanka,40,water,205,7603,1264,4922,0.5514,network alone
+Greece,40,water,277,370222,91488,23090,0.7637,network alone
+Honduras,40,water,321,58442,18718,18324,0.6121,network alone
+France,40,water,411,6586,1673,1426,0.68,network alone
+Romania,40,water,445,34553,10922,2856,0.7149,network alone
+Malawi,40,water,561,22724,1593,2277,0.8545,network alone
+Australia,40,water,562,52698,9159,1547,0.8311,network alone
+Cameroon,40,water,1111002,7708,1438,1231,0.7428,network alone
+Nepal,40,water,1111007,1123525,114215,272178,0.7441,network alone
+USA,40,water,1111013,1293909,339866,237528,0.6914,network alone
+Sri Lanka,80,flood,205,544,14,1661,0.2452,network alone
+Greece,80,flood,277,73067,10951,13087,0.7525,network alone
+Honduras,80,flood,321,5525,1956,3626,0.4974,network alone
+France,80,flood,411,859,101,656,0.5316,network alone
+Romania,80,flood,445,4103,1125,733,0.6883,network alone
+Malawi,80,flood,561,3940,785,1286,0.6555,network alone
+Australia,80,flood,562,10035,1466,2834,0.7,network alone
+Nepal,80,flood,1111007,134138,24130,77459,0.569,network alone
+USA,80,flood,1111013,162844,24566,76245,0.6176,network alone
+Sri Lanka,80,water,205,1099,117,2037,0.3378,network alone
+Greece,80,water,277,80354,7664,17883,0.7588,network alone
+Honduras,80,water,321,7609,713,5458,0.5522,network alone
+France,80,water,411,1073,129,833,0.5273,network alone
+Romania,80,water,445,6114,1105,2943,0.6017,network alone
+Malawi,80,water,561,4968,133,1344,0.7708,network alone
+Australia,80,water,562,12953,1859,700,0.835,network alone
+Nepal,80,water,1111007,248478,16110,99235,0.683,network alone
+USA,80,water,1111013,270355,29446,107174,0.6643,network alone
+Sri Lanka,20,flood,205,13906,326,20223,0.4036,simple rule
+Greece,20,flood,277,1160522,266514,220626,0.7043,simple rule
+Honduras,20,flood,321,128263,69632,95262,0.4375,simple rule
+France,20,flood,411,16724,1961,8058,0.6254,simple rule
+Romania,20,flood,445,74437,28974,7136,0.6734,simple rule
+Malawi,20,flood,561,64519,7041,19936,0.7052,simple rule
+Australia,20,flood,562,148430,5056,86665,0.6181,simple rule
+Cameroon,20,flood,1111002,10409,481,17845,0.3622,simple rule
+Nepal,20,flood,1111007,1991222,576952,1370788,0.5055,simple rule
+USA,20,flood,1111013,3035306,881528,792516,0.6445,simple rule
+Sri Lanka,20,water,205,22994,4251,26173,0.4305,simple rule
+Greece,20,water,277,1342778,272121,230475,0.7276,simple rule
+Honduras,20,water,321,180394,55979,121784,0.5037,simple rule
+France,20,water,411,22499,20499,8994,0.4327,simple rule
+Romania,20,water,445,128764,97742,26150,0.5096,simple rule
+Malawi,20,water,561,83477,3638,20666,0.7745,simple rule
+Australia,20,water,562,238553,20217,10225,0.8868,simple rule
+Cameroon,20,water,1111002,23913,2000,11442,0.6402,simple rule
+Nepal,20,water,1111007,3931826,224747,1626455,0.6799,simple rule
+USA,20,water,1111013,5668768,2369692,404895,0.6714,simple rule
+Sri Lanka,40,flood,205,2210,27,6519,0.2524,simple rule
+Greece,40,flood,277,282146,53972,63060,0.7068,simple rule
+Honduras,40,flood,321,29394,15119,27493,0.4082,simple rule
+France,40,flood,411,3833,348,2444,0.5786,simple rule
+Romania,40,flood,445,17338,5570,2612,0.6794,simple rule
+Malawi,40,flood,561,15338,1967,5317,0.678,simple rule
+Australia,40,flood,562,31140,754,20024,0.5998,simple rule
+Cameroon,40,flood,1111002,2314,66,4824,0.3212,simple rule
+Nepal,40,flood,1111007,476513,129103,370983,0.4879,simple rule
+USA,40,flood,1111013,712299,180866,258172,0.6187,simple rule
+Sri Lanka,40,water,205,4447,737,8078,0.3353,simple rule
+Greece,40,water,277,335768,68060,57544,0.7278,simple rule
+Honduras,40,water,321,43266,14051,33500,0.4764,simple rule
+France,40,water,411,5519,5013,2493,0.4237,simple rule
+Romania,40,water,445,30561,27446,6848,0.4712,simple rule
+Malawi,40,water,561,20190,854,4811,0.7809,simple rule
+Australia,40,water,562,51671,5437,2574,0.8658,simple rule
+Cameroon,40,water,1111002,5999,433,2940,0.6401,simple rule
+Nepal,40,water,1111007,974902,49602,420801,0.6745,simple rule
+USA,40,water,1111013,1396458,657371,138243,0.637,simple rule
+Sri Lanka,80,flood,205,171,7,2034,0.0773,simple rule
+Greece,80,flood,277,65352,10128,20802,0.6788,simple rule
+Honduras,80,flood,321,3372,698,5779,0.3424,simple rule
+France,80,flood,411,684,76,831,0.4299,simple rule
+Romania,80,flood,445,3660,1020,1176,0.625,simple rule
+Malawi,80,flood,561,3553,651,1673,0.6046,simple rule
+Australia,80,flood,562,6987,83,5882,0.5395,simple rule
+Nepal,80,flood,1111007,107516,29113,104081,0.4467,simple rule
+USA,80,flood,1111013,145702,36983,94133,0.5263,simple rule
+Sri Lanka,80,water,205,593,77,2543,0.1846,simple rule
+Greece,80,water,277,77722,12282,20515,0.7032,simple rule
+Honduras,80,water,321,5047,443,8020,0.3736,simple rule
+France,80,water,411,1030,610,876,0.4094,simple rule
+Romania,80,water,445,5804,4951,3253,0.4143,simple rule
+Malawi,80,water,561,4715,200,1597,0.724,simple rule
+Australia,80,water,562,12393,1437,1260,0.8213,simple rule
+Nepal,80,water,1111007,222158,9576,125555,0.6218,simple rule
+USA,80,water,1111013,300968,112657,77363,0.613,simple rule

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>floodmask: finding flood water with radar</title>
-<meta name="description" content="Flood maps of Sumatra from Sentinel-1 radar, how accurate they are, and where they fail.">
+<title>floodmask: flood water in Indonesia, seen by radar</title>
+<meta name="description" content="Choose any district of Indonesia and map the flood water in its newest Sentinel-1 radar image, in the browser.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230f766e'/><path d='M0 20c5-4 11-4 16 0s11 4 16 0v12H0z' fill='%23bfe3ff'/></svg>">
 <link rel="stylesheet" href="assets/vendor/leaflet.css">
 <link rel="stylesheet" href="assets/app.css">
@@ -14,17 +14,28 @@
 <header>
   <h1>floodmask</h1>
   <div role="tablist" aria-label="Pages" id="tabs">
-    <button role="tab" id="tab-aceh" aria-controls="aceh">Aceh<span> flood</span></button>
+    <button role="tab" id="tab-map" aria-controls="map">Map</button>
+    <button role="tab" id="tab-aceh" aria-controls="aceh">Aceh<span> 2025</span></button>
     <button role="tab" id="tab-accuracy" aria-controls="accuracy">Accuracy</button>
-    <button role="tab" id="tab-cutoff" aria-controls="cutoff">Cut-off</button>
-    <button role="tab" id="tab-jambi" aria-controls="jambi">Batang Hari</button>
+    <button role="tab" id="tab-how" aria-controls="how">How<span> it works</span></button>
     <button role="tab" id="tab-package" aria-controls="package">Package</button>
-    <button role="tab" id="tab-limits" aria-controls="limits">Limits</button>
   </div>
   <button id="theme" type="button">Dark</button>
 </header>
 
 <main>
+  <section role="tabpanel" id="map" aria-labelledby="tab-map" tabindex="-1" hidden>
+    <div class="sheet">
+      <div class="map" id="map-id" role="application" aria-label="Map of Indonesia"></div>
+      <div class="find">
+        <input id="find" type="search" role="combobox" aria-label="Find a district, regency or province" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Find a place">
+        <button type="button" id="here">My place</button>
+        <ul id="found" role="listbox" aria-label="Places" hidden></ul>
+      </div>
+    </div>
+    <aside id="place"></aside>
+  </section>
+
   <section role="tabpanel" id="aceh" aria-labelledby="tab-aceh" tabindex="-1" hidden>
     <div class="sheet"><div class="map" id="map-aceh"></div></div>
     <aside>
@@ -35,7 +46,7 @@
         <label>Right side <select id="aceh-right"></select></label>
       </div>
       <ul class="legend" id="aceh-legend"></ul>
-      <div class="more"><h3>Share of the flood found, by land cover</h3><div id="aceh-cover"></div></div>
+      <div class="more"><h3>Agreement with the UNOSAT map, new water</h3><div id="aceh-cover"></div></div>
     </aside>
   </section>
 
@@ -43,8 +54,8 @@
     <div class="sheet"><div class="chart" id="chart-accuracy"></div></div>
     <aside>
       <div class="switch" role="radiogroup" aria-label="Which test">
-        <label><input type="radio" name="test" value="unseen" checked><span>Unseen floods</span></label>
-        <label><input type="radio" name="test" value="closed"><span>Final test</span></label>
+        <label><input type="radio" name="test" value="indonesia" checked><span>Indonesia and Asia</span></label>
+        <label><input type="radio" name="test" value="abroad"><span>10 other countries</span></label>
       </div>
       <h2 id="acc-title"></h2>
       <p id="acc-text"></p>
@@ -52,33 +63,12 @@
     </aside>
   </section>
 
-  <section role="tabpanel" id="cutoff" aria-labelledby="tab-cutoff" tabindex="-1" hidden>
-    <div class="sheet"><div class="map" id="map-cutoff"></div></div>
+  <section role="tabpanel" id="how" aria-labelledby="tab-how" tabindex="-1" hidden>
+    <div class="sheet"><div class="chart" id="chart-how"></div></div>
     <aside>
-      <h2>How sure must the model be?</h2>
-      <p class="more">The model gives every pixel a probability of water. The cut-off turns it into a yes or no.</p>
-      <div class="slider">
-        <label for="cut">Call it water from <output id="cut-value" for="cut"></output></label>
-        <input type="range" id="cut" min="5" max="95" step="5">
-        <div class="ends"><span>Finds more</span><span>Fewer false alarms</span></div>
-      </div>
-      <p id="cut-text" aria-live="polite"></p>
-      <div id="cut-bar"></div>
-      <button type="button" id="cut-reset"></button>
-    </aside>
-  </section>
-
-  <section role="tabpanel" id="jambi" aria-labelledby="tab-jambi" tabindex="-1" hidden>
-    <div class="sheet"><div class="map" id="map-jambi"></div></div>
-    <aside>
-      <h2 id="jambi-title"></h2>
-      <p id="jambi-text"></p>
-      <div class="pair">
-        <label>Left side <select id="jambi-left"></select></label>
-        <label>Right side <select id="jambi-right"></select></label>
-      </div>
-      <ul class="legend" id="jambi-legend"></ul>
-      <p class="note" id="jambi-note"></p>
+      <div class="steps" role="group" aria-label="Steps" id="how-steps"></div>
+      <h2 id="how-title"></h2>
+      <p id="how-text" aria-live="polite"></p>
     </aside>
   </section>
 
@@ -86,44 +76,17 @@
     <div class="sheet split">
       <div class="code"><pre tabindex="0" aria-label="Python example"><code id="snippet">import floodmask as fm
 
-clean = fm.lee_filter(vv)  # less speckle
-model = fm.Model("floodmask.onnx")
-water = model.water(vv, vh)  # True is water
-fm.area_km2(water)</code></pre><button type="button" id="copy">Copy code</button></div>
+now, before = (vv, vh), [(vv1, vh1)]  # dB
+model = fm.ChangeModel("model.onnx")
+flood, normal = model.map(now, before)
+fm.area_km2(flood)</code></pre><button type="button" id="copy">Copy code</button></div>
       <div class="chart" id="chart-speed"></div>
     </div>
     <aside>
       <h2 id="speed-title"></h2>
       <p id="speed-text"></p>
-      <p class="tall">The pixel loops are written in Rust. Training and the network itself run in PyTorch and ONNX Runtime, so Rust does not make those faster. The trained model is not in the package, because the training images have no stated licence.</p>
+      <p class="tall">The pixel loops are written in Rust. Training and the network itself run in PyTorch and ONNX Runtime, so Rust does not make those faster. The model file is in the repository, under CC BY-SA 4.0.</p>
       <p class="links"><a href="https://github.com/Febrianggi/floodmask">Code on GitHub</a></p>
-    </aside>
-  </section>
-
-  <section role="tabpanel" id="limits" aria-labelledby="tab-limits" tabindex="-1" hidden>
-    <div class="sheet lists">
-      <div class="switch small-only" role="radiogroup" aria-label="Which list">
-        <label><input type="radio" name="list" value="can" checked><span>Can support</span></label>
-        <label><input type="radio" name="list" value="cannot"><span>Cannot</span></label>
-        <label><input type="radio" name="list" value="how"><span>How made</span></label>
-      </div>
-      <div data-list="can"><h3>It can support</h3><ul>
-        <li>A first look at where large floods are, also at night and through cloud</li>
-        <li>Choosing which districts a team should check first</li>
-        <li>Comparing the size of floods seen from the same satellite path</li>
-      </ul></div>
-      <div data-list="cannot"><h3>It cannot decide</h3><ul>
-        <li>Who receives aid. Water between houses and under trees is often missed</li>
-        <li>That a place is safe. No blue on the map does not mean no water</li>
-        <li>Water depth, damage or what happens next. The satellite passes every few days</li>
-      </ul></div>
-      <div data-list="how"><h3>How it was made</h3><ul id="how"></ul></div>
-    </div>
-    <aside>
-      <h2>Evidence for a decision, not the decision</h2>
-      <p id="limits-text"></p>
-      <p class="more">Before it guides policy: check it on the ground, repeat the test on more Indonesian floods, and let the disaster agency set the cut-off.</p>
-      <p class="note tall">Contains modified Copernicus Sentinel data 2025 and 2026. Reference maps: UNOSAT FL20251126IDN, CC BY-SA. Permanent water: JRC. Land cover: ESA WorldCover 2021.</p>
     </aside>
   </section>
 

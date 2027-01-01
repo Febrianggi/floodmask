@@ -1,4 +1,4 @@
-"""From radar images to the maps and numbers on the dashboard.
+"""From radar images to the pictures of Aceh on the dashboard, and the scores of the first version of the model.
 
 usage: python analysis/sumatra.py MODEL.onnx IMAGES_DIR OUT_DIR
 
@@ -128,28 +128,12 @@ def aceh(model, images, out):
     return result
 
 
-def batanghari(model, images, out):
-    result = dict(site="batanghari", images={})
-    often, _, cover = np.load(images / "batanghari_ground.npz")["a"]
-    s, prob = model.settings, {}
-    for tag in ("dry", "early", "newest"):
-        meta = json.loads((images / f"batanghari_{tag}.json").read_text())
-        km2 = row_area(meta)
-        prob[tag] = probability(model, images, f"batanghari_{tag}")
-        m = water(prob[tag], s["cut"], s["min_pixels"])
-        result["images"][tag] = dict(day=meta["day"], water=float(m.sum(1) @ km2), beyond_river=float((m & (often < 80)).sum(1) @ km2), orbit=meta["orbit"])
-        grey(read(images / f"batanghari_{tag}.npz")[1], out / f"batanghari-{tag}.webp")
-    result["bounds"] = [meta["x"], meta["y"] - meta["height"] * STEP, meta["x"] + meta["width"] * STEP, meta["y"]]
-    layers(out / "batanghari-layers.webp", red=percent(prob["newest"]), green=percent(prob["dry"]), blue=1 * half(often >= 80) + 16 * half(np.isfinite(prob["newest"])))
-    return result
-
-
 if __name__ == "__main__":
     model_file, images, out = (Path(a) for a in sys.argv[1:4])
     out.mkdir(parents=True, exist_ok=True)
     model = fm.Model(model_file)
     model.settings["tag"] = model_file.stem
-    results = dict(aceh=aceh(model, images, out), batanghari=batanghari(model, images, out), settings={k: v for k, v in model.settings.items() if k != "tag"})
-    (out / "sumatra.json").write_text(json.dumps(results, indent=1))
+    results = dict(aceh=aceh(model, images, out), settings={k: v for k, v in model.settings.items() if k != "tag"})
+    (out / "aceh.json").write_text(json.dumps(results, indent=1))
     f = results["aceh"]["frozen"]
-    print(json.dumps(dict(photo=f["photo"], radar=f["radar"], otsu=results["aceh"]["otsu"], yardstick=results["aceh"]["yardstick"]["iou"], new=f["new"], batanghari=results["batanghari"]["images"]), indent=1))
+    print(json.dumps(dict(photo=f["photo"], radar=f["radar"], otsu=results["aceh"]["otsu"], yardstick=results["aceh"]["yardstick"]["iou"], new=f["new"]), indent=1))
