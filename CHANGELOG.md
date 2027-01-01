@@ -6,10 +6,26 @@ Status: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2027-01-01: Dashboard fits small and sideways windows](#2027-01-01-dashboard-fits-small-and-sideways-windows)
+- [2027-01-01: Check the site before it is published](#2027-01-01-check-the-site-before-it-is-published)
+- [`953d742` (2027-01-01): Dashboard fits small and sideways windows](#953d742-2027-01-01-dashboard-fits-small-and-sideways-windows)
 - [`6f7197e` (2027-01-01): Package, notebooks, results and dashboard](#6f7197e-2027-01-01-package-notebooks-results-and-dashboard)
 
-## 2027-01-01: Dashboard fits small and sideways windows
+## 2027-01-01: Check the site before it is published
+
+GitHub now opens the site before publishing it. When something is broken, the publish step does not run and the live site stays as it was.
+
+### What changed
+
+- **Site check (`tests/check_site.py`):** opens the pages at desktop and phone width and clicks every tab. It stops on script errors, missing files, dead links inside the site, empty pages and sideways scrolling.
+- **Workflow (`.github/workflows/pages.yml`):** publishing waits for the checks. Pull requests are checked and not published.
+
+### Changed files (3)
+
+- `M` `.github/workflows/pages.yml` — run the checks, then publish
+- `M` `CHANGELOG.md` — this entry, and the hash of the previous one
+- `A` `tests/check_site.py` — open pages and tabs in Chrome and report what is broken
+
+## `953d742` (2027-01-01): Dashboard fits small and sideways windows
 
 In small windows that are wider than tall, such as a phone held sideways, the map shrank to a thin strip. The text now stays beside the map there.
 
