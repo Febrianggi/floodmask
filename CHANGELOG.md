@@ -6,9 +6,25 @@ Status: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2027-01-01: Package, notebooks, results and dashboard](#2027-01-01-package-notebooks-results-and-dashboard)
+- [2027-01-01: Dashboard fits small and sideways windows](#2027-01-01-dashboard-fits-small-and-sideways-windows)
+- [`6f7197e` (2027-01-01): Package, notebooks, results and dashboard](#6f7197e-2027-01-01-package-notebooks-results-and-dashboard)
 
-## 2027-01-01: Package, notebooks, results and dashboard
+## 2027-01-01: Dashboard fits small and sideways windows
+
+In small windows that are wider than tall, such as a phone held sideways, the map shrank to a thin strip. The text now stays beside the map there.
+
+### What changed
+
+- **Layout (`dashboard/assets/app.css`):** map and text side by side from 600 pixels wide when the window is wider than tall, with smaller text and one header row when it is also low. Short phones get smaller text, so the map stays large enough.
+- **Charts (`dashboard/assets/app.js`):** drawn at once when a page opens, not only after the browser reports a size. Some background windows never did, and the page stayed empty.
+
+### Changed files (3)
+
+- `M` `CHANGELOG.md` — this entry and the hash of the first commit
+- `M` `dashboard/assets/app.css` — layout for small and sideways windows
+- `M` `dashboard/assets/app.js` — first drawing of the charts
+
+## `6f7197e` (2027-01-01): Package, notebooks, results and dashboard
 
 First version. It holds the Python package with a Rust core, the notebooks that train and test the model, the result tables, and a dashboard with maps of Aceh and the Batang Hari river.
 

@@ -175,6 +175,7 @@ const pages = {
     const draw = () => accuracy($("input[name=test]:checked").value);
     document.querySelectorAll("input[name=test]").forEach((i) => i.addEventListener("change", draw));
     new ResizeObserver(draw).observe($("#chart-accuracy"));
+    draw();                                       // some hidden windows never report a size change
   },
 
   async cutoff() {
@@ -221,6 +222,7 @@ const pages = {
     $("#speed-title").textContent = `The speckle filter runs ${times} times faster than SciPy`;
     $("#speed-text").textContent = `Numba is about as fast. The gain of Rust is a ready-built package: no compiler and no warm-up for the user.`;
     new ResizeObserver(() => speed(s)).observe($("#chart-speed"));
+    speed(s);
     $("#copy").addEventListener("click", async (e) => {
       try { await navigator.clipboard.writeText($("#snippet").textContent); e.target.textContent = "Copied"; }
       catch { getSelection().selectAllChildren($("#snippet")); e.target.textContent = "Selected, press Ctrl+C"; }
