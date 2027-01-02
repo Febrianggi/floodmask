@@ -10,6 +10,13 @@
   --water:#5aa9ff;--missed:#ff8a4a;--extra:#f2cc3a;--base:#8fa39b;
   color-scheme:dark;
 }
+/* No grey side bar: pages still scroll by wheel, touch and keys. Only areas that scroll sideways keep a thin bar. */
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; } }
+html { scrollbar-width: none; }
+@media (pointer: fine) {
+  ::-webkit-scrollbar { width: 0; height: 6px; }
+  ::-webkit-scrollbar-thumb { border-radius: 3px; background: rgb(128 128 128 / .5); }
+}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden}
 body{display:grid;grid-template-rows:auto 1fr;height:100dvh;background:var(--margin);color:var(--ink);font:400 1rem/1.45 Overpass,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}

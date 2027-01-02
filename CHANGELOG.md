@@ -6,12 +6,27 @@ Status: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2027-01-01: Flood map for every district of Indonesia](#2027-01-01-flood-map-for-every-district-of-indonesia)
+- [2027-01-02: Hide the grey scrollbar](#2027-01-02-hide-the-grey-scrollbar)
+- [`b171b0f` (2027-01-01): Flood map for every district of Indonesia](#b171b0f-2027-01-01-flood-map-for-every-district-of-indonesia)
 - [`0466c36` (2027-01-01): Check the site before it is published](#0466c36-2027-01-01-check-the-site-before-it-is-published)
 - [`953d742` (2027-01-01): Dashboard fits small and sideways windows](#953d742-2027-01-01-dashboard-fits-small-and-sideways-windows)
 - [`6f7197e` (2027-01-01): Package, notebooks, results and dashboard](#6f7197e-2027-01-01-package-notebooks-results-and-dashboard)
 
-## 2027-01-01: Flood map for every district of Indonesia
+## 2027-01-02: Hide the grey scrollbar
+
+The grey scrollbar at the right edge of the page is gone. Pages still scroll with the mouse wheel, touch and the keyboard.
+
+### What changed
+
+- **Page and panels (`dashboard/assets/app.css`):** the scrollbar of the page and of every panel that scrolls up and down is hidden.
+- **Wide tables (`dashboard/assets/app.css`):** areas that scroll sideways keep a thin bar without arrows, so a mouse user can see that there is more.
+
+### Changed files (2)
+
+- `M` `CHANGELOG.md` — this entry, and the hash of the previous one
+- `M` `dashboard/assets/app.css` — hides the scrollbars
+
+## `b171b0f` (2027-01-01): Flood map for every district of Indonesia
 
 The dashboard now covers the whole country. Choose a province, a regency or a district, and the browser maps the flood in the newest radar image with a new model. The flood map by Copernicus is shown next to it.
 
